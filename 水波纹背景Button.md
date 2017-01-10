@@ -1,7 +1,7 @@
 welcome
 
 ## 效果
-![]();
+![](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/button/custom_button_view.gif?raw=true);
 
 ## 技术基础思路 
 * 自定义 Button
