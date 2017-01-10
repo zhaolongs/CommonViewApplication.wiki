@@ -11,32 +11,44 @@ welcome
 ## 自定义button 
 其实这只是一些说法
 自定义button，我们只需要将子类继承 button
-``` public class AnimationButton extends Button {     
+
+```
+public class AnimationButton extends Button {     
     public AnimationButton(Context context) {
         super(context);
         initFunction(context, null, 0);
     }
     public AnimationButton(Context context, AttributeSet attrs) {
+        
         super(context, attrs);
+        
         initFunction(context, attrs, 0);
+    
     }
+    
     public AnimationButton(Context context, AttributeSet attrs, int defStyleAttr) {
+        
         super(context, attrs, defStyleAttr);
+        
         initFunction(context, attrs, defStyleAttr);
+    
     }
+    
     @Override
+    
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        
         super.onSizeChanged(w, h, oldw, oldh);
+    
     }     
     //初始化操作方法
     private void initFunction(Context context, AttributeSet attrs, int defStyleAttr) {     
-    
-        //获取自定义属性
+    //获取自定义属性
         if (attrs != null) {
-            
-            TypedArray typedArray =context.obtainStyledAttributes(attrs,R.styleable.AnimationButton);
-                    
+             TypedArray typedArray =context.obtainStyledAttributes(attrs,R.styleable.AnimationButton);         
+        
         }
+    
     } 
     @Override
     protected void onDraw(Canvas canvas) {
