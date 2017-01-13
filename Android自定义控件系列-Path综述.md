@@ -35,8 +35,12 @@ path.lineTo(200,200);
 canvas.drawPath(path,mPaint);
 
 ```
-* 图集
-![path 图1](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE1.png?raw=true);![path 图2](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE2.png?raw=true);![path 图3](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE3.png?raw=true)
+* 图集 <br>
+![path 图1](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE1.png?raw=true)
+<br>
+![path 图2](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE2.png?raw=true)
+<br>
+![path 图3](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE3.png?raw=true)
 
 <hr>  
 
@@ -95,6 +99,8 @@ canvas.drawPath(path,mPaint);
 <hr>
 #### 3-1 Path绘制矩形 
 * 基本操作方法 (顺时针)（path 图 7 ）
+
+
 ```
 //将坐标原点移动到中间
 canvas.translate(mWidth/2,mHeight/2);
@@ -104,6 +110,7 @@ Path path = new Path();
 path.addRect(-100,-100,100,100,Path.Direction.CW);
 //绘制 
 canvas.drawPath(path,mPaint);
+
 ```
 
 ![path 图7](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE7.png?raw=true)
@@ -191,10 +198,9 @@ path.addOval(new RectF(-200,-100,200,100),Path.Direction.CW);
 
 canvas.drawPath(path,mPaint);
 ``` 
-* 其中RectF对应的是椭圆的外切矩形 
+* 其中RectF对应的是椭圆的外切矩形
 
-
-[path 图12](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE12.png?raw=true)
+![path 图12](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE12.png?raw=true)
 
 
 <hr>
@@ -214,7 +220,9 @@ path.addArc(new RectF(-200,-100,200,100),0,45);
 canvas.drawPath(path,mPaint);
 ``` 
 * 其中RectF对应的是椭圆的外切矩形 
-[path 图13](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE13.png?raw=true)
+<br>
+![path 图13](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE13.png?raw=true)
+
 
 <hr>
 ##### 3-4-2 arcTo方法
@@ -248,7 +256,8 @@ path.arcTo(new RectF(-200,-100,200,100),0,45);
 canvas.drawPath(path,mPaint);
 ```
 
-[path 图14](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE14.png?raw=true)
+![path 图14](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE14.png?raw=true)
+
 当然 arcto也有一个重构方法，比上述多一个boolean参数类型，当为true时，效果与addArc相同（圆弧的起点和上次最后一个坐标点不相同，不连接两个点），为false时，起到连续性（圆弧的起点和上次最后一个坐标点不相同，连接两个点）
 
 * 使用 addArc方法做相同的操作 得 (path 图15) 中红色的路径
@@ -267,8 +276,8 @@ canvas.drawPath(path,mPaint);
 ```
 
 <hr>
+![path 图15](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE15.png?raw=true)
 
-[path 图15](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE15.png?raw=true)
 
 #### 3-5 Path绘制圆角矩形
 ##### 3-5-1 方式一
@@ -287,8 +296,9 @@ path.addRoundRect(new RectF(-200,-100,200,100),10,10,Path.Dirction.CW);
 
 canvas.drawPath(path,mPaint);
 ```
+![path 图16](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE16.png?raw=true)
 
-[path 图16](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE16.png?raw=true)
+
 
 ##### 3-5-2 方式二
 
@@ -325,7 +335,6 @@ path2.addPath(path1);
 //绘制 path2
 canvas.drawPath(path2,mPaint)
 ```
-
-[path 图17](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE17.png?raw=true)
+![path 图17](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE17.png?raw=true)
 
 
