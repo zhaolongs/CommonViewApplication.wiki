@@ -359,3 +359,128 @@ canvas.drawPath(path2,mPaint)
 ![path 图17](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE17.png?raw=true)
 
 
+### 3 Path绘制贝赛尔曲线
+#### 3-1 贝赛尔曲线分类
+* <font size=2> 一阶曲线，可以理解为直线，没有控制点，只有数据点
+* 二阶曲线，可以理解为双曲线，有两个数据点，一个控制点
+* 三阶曲线，有两个数据点，两个控制点
+* 多阶曲线，有两个数据点，多个控制点</font>
+
+#### 3-2 Path绘制一阶曲线
+参考Path绘制直线
+#### 3-3 Path绘制二阶曲线
+<font size=2>
+两个数据点是控制贝塞尔曲线开始和结束的位置，比较容易理解，而控制点则是控制贝塞尔的弯曲状态</font>
+<font size=3>
+```android
+canvas.tralate(mWidth/2,mHeigth/2);
+//创建路径
+Path path = new Path()
+//起始点 A
+int startX=-200;
+int startY=100;
+//终点 B
+int endX = 200;
+int endY =100;
+//控制点
+int controlX=0;
+int controlY=-200;
+//创建二阶曲线
+path.moveTo(startX,startY);
+path.quadTo(controlX,controlY,endX,endY);
+//绘制
+canvas.drawPath(path,mPaint);
+```
+</font>
+<font size=2> 上述绘制了一条二阶曲线，效果如图</font><font size=1.8>path 图 18</font>
+
+#### 3-4 Path绘制二阶曲线
+<font size=2>
+两个数据点是控制贝塞尔曲线开始和结束的位置，比较容易理解，而控制点则是控制贝塞尔的弯曲状态</font>
+<font size=3>
+```android
+canvas.tralate(mWidth/2,mHeigth/2);
+//创建路径
+Path path = new Path()
+//起始点 A
+int startX=-200;
+int startY=100;
+//终点 B
+int endX = 200;
+int endY =100;
+
+
+//控制点1
+int controlX_1=-100;
+int controlY_1=-200;
+//控制点2
+int controlX_2=200;
+int controlY_2=-00;
+
+
+//创建三阶曲线
+path.moveTo(startX,startY);
+path.cubicTo(controlX_1,controlY_1,controlX_2,controlY_2,endX,endY);
+//绘制
+canvas.drawPath(path,mPaint);
+```
+</font>
+<font size=2> 上述绘制了一条三阶曲线，效果如图</font><font size=1.8>path 图 19</font>
+<font size=2>三阶曲线可以创建出更为复杂的曲线图</font>
+##### 3-4- Path绘制二阶曲线 ——创建一个心形
+<font size=2>效果图</font><font size=1.8>（path 图20-1），（path 图20-2）</font>
+<font size=3>
+```java
+//数据点
+private PointF A, B, C, D;
+//控制点
+private PointF C1, C2, C3, C4, C5, C6, C7, C8;
+
+//初始化数据点与控制点
+A = new PointF(0, -35);
+B = new PointF(150, 0);
+C = new PointF(0, 150);
+D = new PointF(-150, 0);
+
+C1 = new PointF(70, -150);
+C2 = new PointF(150, -70);
+
+C3 = new PointF(150, 75);
+C4 = new PointF(75, 130);
+
+C5 = new PointF(-75, 130);
+C6 = new PointF(-150, 70);
+
+C7 = new PointF(-150, -70);
+C8 = new PointF(-70, -150);
+
+
+//绘制 
+	@Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+
+        canvas.translate(centerX,centerY);
+
+        Path path = new Path();
+
+        path.moveTo(A.x,A.y);
+
+        //第一象限
+        path.cubicTo(C1.x,C1.y,C2.x,C2.y,B.x,B.y);
+        //第二象限
+        path.cubicTo(C3.x,C3.y,C4.x,C4.y,C.x,C.y);
+        //第三象限
+        path.cubicTo(C5.x,C5.y,C6.x,C6.y,D.x,D.y);
+        //第四象限
+        path.cubicTo(C7.x,C7.y,C8.x,C8.y,A.x,A.y);
+
+        path.close();
+
+        //绘制曲线
+        canvas.drawPath(path, mPaint);
+    }
+```
+</font>
+<font size=2>也就是说 只要我们能灵活的控制 控制点与数据点，就可以创造出意想不到的效果</font>
+
