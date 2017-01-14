@@ -8,11 +8,13 @@ welcome
 ```
 Path path = new Path();
 ```
-<hr>
+<hr >
 ### 2 Path绘制单纯的直线
 <hr>
 #### 2-1 从默认开始
-```
+<font size=3>
+```java
+Path path = new Path();
 //操作一
 path.lineTo(100,100);
 
@@ -21,12 +23,14 @@ path.lineTo(200,400);
 
 canvas.drawPath(path,mPaint);
 ```
+</font>
 
-*  操作一 这样将要绘制一个起点为（0，0），终点为（100，100）的直线，Path刚刚创建，没有做任何操作，所以默认的起点在（0，0）点  (path 图1)
-*  操作二 这样要绘制一个起点为（100，100），终点为（200，400）的直线，因为在操作一的基础上，已经将Path的切点移动到了（100，100）点处，所以在此基础上再进行操作的起点就是点（100，100）(path 图2)；
-* 假设刚刚开始的时候，我们就直接想绘制起始点 为（100，100），终点为（200，200）的一直线,我们可以使用moveTo(x,y)方法，moveTo方法只改变下次绘制的开始起点 (path 图3)。
+*  <font size=3 color=red>操作一</font> <font size=2>这样将要绘制一个起点为（0，0），终点为（100，100）的直线，Path刚刚创建，没有做任何操作，所以默认的起点在（0，0）点  (path 图1)</font>
+*  <font size=3 color=red>操作二</font> <font size=2> 这样要绘制一个起点为（100，100），终点为（200，400）的直线，因为在操作一的基础上，已经将Path的切点移动到了（100，100）点处，所以在此基础上再进行操作的起点就是点（100，100）(path 图2)；</font>
+*  <font size=2>假设刚刚开始的时候，我们就直接想绘制起始点 为（100，100），终点为（200，200）的一直线,我们可以使用moveTo(x,y)方法，moveTo方法只改变下次绘制的开始起点 (path 图3)。</font>
 
-```
+<font size=3>
+```java
 Path path = new Path ();
 //移动绘制起始点
 path.moveTo(100,100);
@@ -35,8 +39,10 @@ path.lineTo(200,200);
 canvas.drawPath(path,mPaint);
 
 ```
+</font>
 * 图集 <br>
-![path 图1](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE1.png?raw=true)
+
+![path 图1](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE1.png?raw=true )
 <br>
 ![path 图2](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE2.png?raw=true)
 <br>
@@ -45,8 +51,9 @@ canvas.drawPath(path,mPaint);
 <hr>  
 
 #### 2-2 重置最后一个点的操作
-可以理解为撤销最后一个点 (path 图4)
-```
+<font size=2>可以理解为撤销最后一个点</font><font size=1.5 color=blue> (path 图4)</font>
+<font size=3>
+```java
 Path path = new Path ();
 //默认从 （0，0）点开始
 path.lienTo(100,100);
@@ -58,12 +65,14 @@ path.setLastPoint(200,100);
 canvas.drawPath(path,mPaint);
 
 ```
+</font>
+
 ![path 图4](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE4.png?raw=true)
 <hr>
 #### 2-3 闭合曲线 close 
-* 如果 我们这样写 
+* <font size=2>如果 我们这样写 </font><font size=3>
 
-```
+```android
 Path path = new Path();
 
 //操作一
@@ -75,11 +84,12 @@ path.lineTo(200,0);
 canvas.drawPath(path,mPaint);
 
 ```
-我们会得到如 （ path 图5 ）所示效果
+</font><font size=2>我们会得到如</font> <font size=1.8>（ path 图5 ）</font><font size=2>所示效果</font>
 ![path 图5](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE5.png?raw=true)
-* 如果 我们在结尾再加上结束标识，那么path将会形成一个闭合的图形如 （path 图6）
+<font size=2>
+* 如果 我们在结尾再加上结束标识，那么path将会形成一个闭合的图形如</font><font size=1.8>（path 图6）</font><font size=3>
 
-```
+```android
 Path path = new Path();
 
 //操作一
@@ -92,16 +102,19 @@ path.close();
 canvas.drawPath(path,mPaint);
 
 ```
+</font>
+
 ![path 图6](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE6.png?raw=true)
 
 <hr>
 ### 3 Path绘制基本图形
 <hr>
 #### 3-1 Path绘制矩形 
-* 基本操作方法 (顺时针)（path 图 7 ）
+<font size=3>
+* 基本操作方法 (顺时针)</font><font size=1.8>（path 图 7 ）</font>
 
-
-```
+<font size=3>
+```android
 //将坐标原点移动到中间
 canvas.translate(mWidth/2,mHeight/2);
 //
@@ -112,12 +125,12 @@ path.addRect(-100,-100,100,100,Path.Direction.CW);
 canvas.drawPath(path,mPaint);
 
 ```
-
+</font>
 ![path 图7](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE7.png?raw=true)
-
-* 基本操作方法 （逆时针)（path 图 8 ）
-
-```
+<font size=3>
+* 基本操作方法 （逆时针) </font><font size=1.8>（path 图 8 ）</font>
+<font size=3>
+```android
 //将坐标原点移动到中间
 canvas.translate(mWidth/2,mHeight/2);
 //
@@ -128,7 +141,7 @@ path.addRect(-100,-100,100,100,Path.Direction.CWW);
 canvas.drawPath(path,mPaint);
 ```
 ![path 图8](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE8.png?raw=true)
-
+</font><font size=2>
 上述两种方式绘制的效果图都是一样的
 
 * 不同之处是，绘制图形时，在内存中是以点的位置来保存图形的，所以，
@@ -136,10 +149,11 @@ canvas.drawPath(path,mPaint);
 * 如果设置的是逆时针来绘制 图形，那么将会保存点的顺序 为 A -> D -> C ->B 也就是说这时候 最后一个点为B点
 
 当我们分别用setLastPoint方法来重制最后一个点的绘制时，我们将回得到不同的效果
-
-* 顺时针绘制 （重制最后一个点  path 图9）
-
-```
+</font>
+<font size=3>
+* 顺时针绘制 </font><font size=1.8>（重制最后一个点  path 图9）</font>
+<font size=3>
+```java
 canvas.translate(mWidth/2,mHeight/2);
 
 Path path = new Path();
@@ -152,10 +166,13 @@ canvas.drawPath(path,mPaint);
 ```
 
 ![path 图9](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE9.png?raw=true)
+</font><font size=3>
 
-* 逆时针绘制 （重制最后一个点  path 图10）
+* 逆时针绘制 </font><font size=1.8>（重制最后一个点  path 图10）</font>
 
-```
+<font size=3>
+
+```java
 canvas.translate(mWidth/2,mHeight/2);
 
 Path path = new Path();
@@ -166,12 +183,13 @@ path.setLastPoint(100,100);
 //绘制
 canvas.drawPath(path,mPaint);
 ```
+</font>
 ![path 图10](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE10.png?raw=true)
 
 <hr>
 #### 3-2 Path绘制圆形
-(path 图11)
-```
+<font size=1.8>(path 图11)</font><font size=3>
+```android
 canvas.translate(mWidth/2,mHeight/2);
 Path path = new Path();
 
@@ -182,14 +200,15 @@ path.addCircle(0,0,100,Path.Direction.CW);
 
 canvas.drawPath(path,mPaint);
 ``` 
+</font>
 ![path 图11](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE11.png?raw=true)
 
 
 <hr>
 #### 3-3 Path绘制椭圆圆形
-(path 图12)
-
-```
+<font size=1.8>(path 图12)</font>
+<font size=3>
+```android
 canvas.translate(mWidth/2,mHeight/2);
 Path path = new Path();
 
@@ -198,17 +217,18 @@ path.addOval(new RectF(-200,-100,200,100),Path.Direction.CW);
 
 canvas.drawPath(path,mPaint);
 ``` 
+</font><font size=2>
 * 其中RectF对应的是椭圆的外切矩形
-
+</font>
 ![path 图12](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE12.png?raw=true)
 
 
 <hr>
 #### 3-4 Path绘制圆弧形
 ##### 3-4-1 addArc方法
-(path 图13) 中红色的圆弧
-
-```
+<font size=1.8>(path 图13)</font><font size=2> 中红色的圆弧
+</font><font size=3>
+```android
 canvas.translate(mWidth/2,mHeight/2);
 Path path = new Path();
 
@@ -219,17 +239,17 @@ path.addArc(new RectF(-200,-100,200,100),0,45);
 
 canvas.drawPath(path,mPaint);
 ``` 
-* 其中RectF对应的是椭圆的外切矩形 
+* 其中RectF对应的是椭圆的外切矩形 </font>
 <br>
 ![path 图13](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE13.png?raw=true)
 
 
 <hr>
 ##### 3-4-2 arcTo方法
-* 与addArc方法的效果一至
-(path 图13) 中红色的圆弧
+* <font size=2>与addArc方法的效果一至</font><font size=1.8>
+(path 图13) </font><font size=2>中红色的圆弧</font><font size=3>
 
-```
+```android
 canvas.translate(mWidth/2,mheight/2);
 
 Path path = new Path();
@@ -238,12 +258,11 @@ path.arcTo(new RectF(-200,-100,200,100),0,45);
 canvas.drawPath(path,mPaint);
 
 ```
-
+</font><font size=2>
 * 与addArc方法不同的是，在使用之前，可以保留之前操作留下的路径的连续性
-如 使用arcTo方法前，先操作path移动，圆弧的起点和上次最后一个坐标点不相同，就连接两个点
-(path 图14) 中红色的路径
+如 使用arcTo方法前，先操作path移动，圆弧的起点和上次最后一个坐标点不相同，就连接两个点</font><font size=1.8>(path 图14)</font><font size=2 中红色的路径</font><font size=3>
 
-```
+```android
 canvas.translate(mWidth/2,mheight/2);
 
 Path path = new Path();
@@ -257,12 +276,12 @@ canvas.drawPath(path,mPaint);
 ```
 
 ![path 图14](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE14.png?raw=true)
-
+</font><font size=2>
 当然 arcto也有一个重构方法，比上述多一个boolean参数类型，当为true时，效果与addArc相同（圆弧的起点和上次最后一个坐标点不相同，不连接两个点），为false时，起到连续性（圆弧的起点和上次最后一个坐标点不相同，连接两个点）
 
-* 使用 addArc方法做相同的操作 得 (path 图15) 中红色的路径
+* 使用 addArc方法做相同的操作 得</font><font size=1.8> (path 图15)</font><font size=2> 中红色的路径</font><font size=3>
 
-```
+```android
 canvas.translate(mWidth/2,mheight/2);
 
 Path path = new Path();
@@ -274,17 +293,17 @@ path.addArc(new RectF(-200,-100,200,100),0,45);
 
 canvas.drawPath(path,mPaint);
 ```
-
+</font>
 <hr>
 ![path 图15](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE15.png?raw=true)
 
 
 #### 3-5 Path绘制圆角矩形
 ##### 3-5-1 方式一
+<font size=1.8>
+(path 图16)</font><font size=3> 中
 
-(path 图16) 中
-
-```
+```android
 canvas.translate(mWidth/2,mheight/2);
 
 Path path = new Path();
@@ -296,13 +315,14 @@ path.addRoundRect(new RectF(-200,-100,200,100),10,10,Path.Dirction.CW);
 
 canvas.drawPath(path,mPaint);
 ```
+</font>
 ![path 图16](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE16.png?raw=true)
 
 
 
 ##### 3-5-2 方式二
-
-```
+<font size=3>
+```android
 canvas.translate(mWidth/2,mheight/2);
 
 Path path = new Path();
@@ -313,13 +333,13 @@ path.addRoundRect(new RectF(-200,-100,200,100),new float[]{10,10,12,12,14,14,20,
 
 canvas.drawPath(path,mPaint);
 ```
-
+</font>
 <hr>
 #### 3-6 Path 结合 Path 
-也就是将两条path 进行合并 
-(path 图17) 中
+<font size=2>也就是将两条path 进行合并 </font><font size=1.8>
+(path 图17) </font>中<font size=3>
 
-```
+```android
 canvas.translate(mWidth/2,mheight/2);
 
 Path path1 = new Path();
@@ -335,6 +355,7 @@ path2.addPath(path1);
 //绘制 path2
 canvas.drawPath(path2,mPaint)
 ```
+</font>
 ![path 图17](https://github.com/zhaolongs/CommonViewApplication/blob/master/picture/path/base/path-%E5%9B%BE17.png?raw=true)
 
 
